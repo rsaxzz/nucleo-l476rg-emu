@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# QEMU-Patches exakt so lassen, wie sie sind (Whitespace gehört zum Diff)
+*.patch -text
+*.sh text eol=lf
+*.png binary
+*.svg text

@@ -1,0 +1,62 @@
+# Praktikumsaufsatz PE (TH OWL) auf NUCLEO-L476RG
+# QEMU kennt nur Pins und ADC-Kanäle. Diese Datei sagt, was daran hängt.
+# Weitere Aufsätze (z. B. FESTO-Förderband, C 9) = weitere Datei in boards/.
+
+[board]
+name = "PE-Praktikumsaufbau"
+mcu = "STM32L476RG"
+machine = "nucleo-l476rg"
+
+[[led_row]]
+id = "gruen"
+label = "LED-Reihe links (grün)"
+color = "green"
+port = "C"
+pins = [15, 14, 13, 12, 11, 10, 9, 8]   # von links nach rechts
+active_low = false
+
+[[led_row]]
+id = "rot"
+label = "LED-Reihe rechts (rot)"
+color = "red"
+port = "C"
+pins = [7, 6, 5, 4, 3, 2, 1, 0]
+active_low = true
+
+[[led]]
+id = "ld2"
+label = "LD2"
+color = "green"
+port = "A"
+pin = 5
+active_low = false
+
+[[switch_row]]
+id = "schalter"
+label = "Kippschalter"
+port = "B"
+pins = [15, 14, 13, 12, 11, 10, 9, 8]
+keys = ["1", "2", "3", "4", "5", "6", "7", "8"]
+bounce_ms = 5          # Prellsimulation (nur wenn im Fenster aktiviert)
+
+[[potentiometer]]
+id = "poti"
+label = "Potentiometer"
+port = "B"
+pin = 0
+adc = "ADC1"
+channel = 15           # PB0 = ADC12_IN15 auf dem L476
+wrong_channels = { 5 = "Das Blatt nennt ADC1_IN5, am L476 liegt PB0 aber auf Kanal 15 (ADC_CHANNEL_15)." }
+vref_mv = 3300
+
+[[encoder]]
+id = "drehgeber"
+label = "Drehgeber"
+port = "A"
+pin_a = 0              # TIM2_CH1
+pin_b = 1              # TIM2_CH2
+timer = "TIM2"
+
+[uart]
+instance = "USART2"
+baud = 9600
